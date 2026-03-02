@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre mí — Miguel Delgado Castell</title>
+  <meta name="description" content="Miguel Delgado Castell — Divulgador tecnológico, autor y conferenciante en IA. Conoce su historia, su libro y su trayectoria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,400;1,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .full-quote {
+      background: var(--black);
+      color: var(--white);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .full-quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-style: italic;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      letter-spacing: -0.01em;
+    }
+    .full-quote-attr {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--gray-mid);
+      margin-top: 3rem;
+    }
+    .value-card {
+      background: var(--white);
+      padding: 2.5rem;
+    }
+    .value-icon {
+      margin-bottom: 1.5rem;
+      opacity: 0.7;
+    }
+    .value-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .value-text {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2px;
+      background: var(--gray-mid);
+      margin-top: 3rem;
+    }
+    .gallery-main {
+      aspect-ratio: 4/3;
+      background: var(--gray-light);
+      overflow: hidden;
+    }
+    .gallery-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+    .gallery-item {
+      background: var(--gray-light);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item img, .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .photo-gallery { grid-template-columns: 1fr; }
+      .gallery-side { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body class="page-transition">
+
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">Miguel Delgado</a>
+    <ul class="nav-links">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/conferencias">Conferencias</a></li>
+      <li><a href="/sobre-mi">Sobre mí</a></li>
+      <li><a href="/contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-label">Sobre mí</p>
+      <h1 class="page-hero-title">
+        Miguel Delgado Castell
+      </h1>
+      <p class="page-hero-text">
+        Divulgador tecnológico. Autor. Conferenciante. Desde muy joven, convirtiendo la tecnología en algo que todos podemos entender y usar.
+      </p>
+    </div>
+  </section>
+
+  <!-- BIO SECTION -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="bio-section">
+        <div class="bio-image-sticky reveal-left">
+          <div class="bio-main-image">
+            <!-- FOTO PRINCIPAL: coloca /public/images/miguel.jpg -->
+            <img
+              src="/images/miguel.jpg"
+              alt="Miguel Delgado Castell"
+              onerror="this.style.display='none'"
+            />
+            <div style="
+              height:100%;display:flex;align-items:center;justify-content:center;
+              flex-direction:column;gap:1rem;background:#f5f5f5;padding:2rem;text-align:center;
+              font-family:'Playfair Display',serif;
+            ">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><circle cx="12" cy="8" r="5"/><path d="M3 21c0-5 4-9 9-9s9 4 9 9"/></svg>
+              <div style="font-size:0.85rem;color:#aaa;line-height:1.6;">
+                <strong style="color:#666;display:block;margin-bottom:0.5rem;">Añade tu foto aquí</strong>
+                Sube tu imagen a:<br>
+                <code style="background:#ebebeb;padding:0.2rem 0.5rem;border-radius:2px;font-size:0.75rem;">/public/images/miguel.jpg</code>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-text);margin-bottom:1rem;">Apariciones en medios</p>
+            <div class="bio-media-tags">
+              <span class="bio-media-tag">Diario de Ávila</span>
+              <span class="bio-media-tag">Cadena SER</span>
+              <span class="bio-media-tag">Autor Amazon</span>
+              <span class="bio-media-tag">Ponente invitado</span>
+            </div>
+          </div>
+
+          <div style="margin-top:2rem;padding:1.5rem;background:var(--gray-light);">
+            <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-text);margin-bottom:0.5rem;">Disponibilidad</p>
+            <p style="font-size:0.875rem;color:var(--gray-dark);margin-bottom:1rem;">Disponible para eventos, formaciones y entrevistas.</p>
+            <a href="/contacto" class="btn btn-primary" style="width:100%;justify-content:center;">
+              Reservar fecha
+            </a>
+          </div>
+        </div>
+
+        <div class="bio-text reveal-right">
+          <p class="section-label">Mi historia</p>
+
+          <p>
+            Desde siempre he entendido la tecnología como un lenguaje que todo el mundo debería poder hablar. No porque sea fácil, sino porque lo que ignoramos nos limita — y lo que comprendemos nos libera.
+          </p>
+
+          <p>
+            A los 14 años publiqué mi primer libro, <strong>«La IA: el futuro inteligente»</strong>, porque veía que la inteligencia artificial estaba a punto de cambiarlo todo y nadie la explicaba de forma accesible. No escribí ese libro para demostrar algo — lo escribí porque pensé que era necesario.
+          </p>
+
+          <p>
+            Desde entonces he combinado mi pasión por la programación, la divulgación y la comunicación en público. He desarrollado proyectos propios en el ámbito del software y la productividad, siempre con un enfoque práctico y realista sobre el impacto de la IA.
+          </p>
+
+          <p>
+            He sido entrevistado en medios como el <strong>Diario de Ávila</strong> y <strong>Cadena SER</strong>, y he tenido el privilegio de hablar ante audiencias muy diversas: directivos, educadores, estudiantes, emprendedores. Cada charla me recuerda por qué hago esto.
+          </p>
+
+          <div class="bio-timeline">
+            <div class="bio-timeline-item">
+              <div class="bio-timeline-year">2021</div>
+              <div class="bio-timeline-text">Publica «La IA: el futuro inteligente» con 14 años</div>
+            </div>
+            <div class="bio-timeline-item">
+              <div class="bio-timeline-year">2022</div>
+              <div class="bio-timeline-text">Primera entrevista en Diario de Ávila y Cadena SER</div>
+            </div>
+            <div class="bio-timeline-item">
+              <div class="bio-timeline-year">2023</div>
+              <div class="bio-timeline-text">Primeras conferencias corporativas y talleres formativos</div>
+            </div>
+            <div class="bio-timeline-item">
+              <div class="bio-timeline-year">2024</div>
+              <div class="bio-timeline-text">Expansión a formación intensiva y consultoría estratégica</div>
+            </div>
+            <div class="bio-timeline-item">
+              <div class="bio-timeline-year">2025</div>
+              <div class="bio-timeline-text">Referente en divulgación IA aplicada para empresas y educación</div>
+            </div>
+          </div>
+
+          <p>
+            Hoy ayudo a empresas, equipos educativos y líderes a entender qué está pasando realmente con la inteligencia artificial — más allá del ruido mediático, las promesas exageradas y el miedo injustificado.
+          </p>
+
+          <p>
+            Mis conferencias no son técnicas ni abstractas. Traducen herramientas, tendencias y dilemas éticos en aplicaciones concretas. Aporto claridad estratégica, visión crítica y una capacidad poco común para conectar con públicos diversos.
+          </p>
+
+          <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;border-left:3px solid var(--black);padding-left:1.5rem;margin:2rem 0;">
+            Si tu empresa quiere comprender cómo integrar la IA con criterio, sin perder identidad ni pensamiento propio, puedo ofrecer una mirada fresca, rigurosa y accionable que convierte la complejidad en ventaja competitiva.
+          </p>
+
+          <a href="/contacto" class="btn btn-primary" style="margin-top:1rem;">
+            Hablemos
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTO GALERÍA -->
+  <section class="section" style="padding-top:0;">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label">En acción</p>
+        <h2 class="section-title">Sobre el escenario</h2>
+      </div>
+
+      <div class="photo-gallery reveal">
+        <div class="gallery-main">
+          <img src="/images/miguel.jpg" alt="Miguel Delgado en conferencia" onerror="this.style.display='none'" />
+          <div style="height:100%;display:flex;align-items:center;justify-content:center;background:#f0f0f0;">
+            <span style="font-size:0.8rem;color:#ccc;letter-spacing:0.05em;">Foto de conferencia 1</span>
+          </div>
+        </div>
+        <div class="gallery-side">
+          <div class="gallery-item">
+            <span style="font-size:0.75rem;color:#ccc;letter-spacing:0.05em;">Foto 2</span>
+          </div>
+          <div class="gallery-item">
+            <span style="font-size:0.75rem;color:#ccc;letter-spacing:0.05em;">Foto 3</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--gray-text);margin-top:1rem;">
+        Añade tus fotos de conferencias en <code>/public/images/</code>
+      </p>
+    </div>
+  </section>
+
+  <!-- FULL QUOTE -->
+  <div class="full-quote">
+    <p class="full-quote-text reveal">
+      "La complejidad no es el enemigo. El problema es cuando nadie te la explica bien."
+    </p>
+    <p class="full-quote-attr reveal delay-1">— Miguel Delgado Castell</p>
+  </div>
+
+  <!-- VALUES -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+        <p class="section-label" style="justify-content:center;">Valores</p>
+        <h2 class="section-title">Lo que me mueve</h2>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="value-title">Claridad sobre ruido</h3>
+          <p class="value-text">En un mundo saturado de información sobre IA, me dedico a separar lo importante de lo irrelevante. Mi trabajo es darte claridad, no impresionarte con tecnicismos.</p>
+        </div>
+
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="value-title">Honestidad radical</h3>
+          <p class="value-text">No vendo promesas vacías. La IA tiene límites reales, riesgos reales y costes reales. Hablo de todo ello con la misma honestidad que de sus oportunidades.</p>
+        </div>
+
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="value-title">Acción sobre inspiración</h3>
+          <p class="value-text">El objetivo no es que salgas motivado. Es que salgas con algo concreto que puedas hacer mañana. La motivación sin acción es entretenimiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRO -->
+  <section class="section book-section">
+    <div class="section-inner">
+      <div class="book-content">
+        <div class="reveal-left">
+          <div class="book-cover">
+            <div class="book-cover-label">Primera edición · Publicado con 14 años</div>
+            <div class="book-cover-title">La IA:<br>el futuro inteligente</div>
+            <div class="book-cover-subtitle">Qué es la inteligencia artificial, por qué iba a cambiarlo todo, y cómo prepararse</div>
+            <div class="book-cover-author">Miguel Delgado Castell</div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="book-age">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+            Publicado con solo 14 años
+          </div>
+          <p class="section-label" style="color:rgba(255,255,255,0.4);">El libro</p>
+          <h2 class="section-title">«La IA: el futuro inteligente»</h2>
+          <p class="section-subtitle" style="margin-bottom:1.5rem;">
+            Escrito con 14 años, este libro nació de una necesidad clara: nadie explicaba la inteligencia artificial de forma accesible para personas normales. Ni demasiado técnico, ni demasiado superficial.
+          </p>
+          <p class="section-subtitle" style="margin-bottom:1.5rem;">
+            En sus páginas, Miguel explica qué es la IA, cómo funciona a grandes rasgos, por qué va a cambiar nuestra forma de trabajar y crear — y qué podemos hacer para no quedarnos atrás.
+          </p>
+          <p class="section-subtitle">
+            Un libro que sigue siendo relevante hoy porque habla de conceptos fundamentales, no de modas tecnológicas.
+          </p>
+          <div style="margin-top:2.5rem;">
+            <a href="/contacto" class="btn btn-white">Contactar a Miguel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMAIL CAPTURE -->
+  <section class="email-capture">
+    <div class="email-capture-bg"></div>
+    <div class="email-capture-inner">
+      <p class="section-label reveal">Conectemos</p>
+      <h2 class="section-title reveal delay-1">Sigue el trabajo de Miguel</h2>
+      <p class="section-subtitle reveal delay-2">
+        Análisis semanales, herramientas y reflexiones sobre IA aplicada. Sin spam. Solo lo bueno.
+      </p>
+
+      <form class="email-form js-email-form reveal delay-3" novalidate>
+        <div class="email-form-row">
+          <div class="form-group">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="tu@email.com" required />
+          </div>
+        </div>
+        <button type="submit" class="form-submit" data-default-text="Suscribirme">Suscribirme</button>
+        <div class="form-message" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Miguel Delgado</div>
+          <p class="footer-brand-text">Divulgador tecnológico y conferenciante especializado en inteligencia artificial aplicada.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="Twitter/X">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Servicios</div>
+          <ul class="footer-links">
+            <li><a href="/conferencias">Conferencias</a></li>
+            <li><a href="/conferencias">Talleres</a></li>
+            <li><a href="/contacto">Consultoría</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Miguel</div>
+          <ul class="footer-links">
+            <li><a href="/sobre-mi">Sobre mí</a></li>
+            <li><a href="/sobre-mi">El libro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="/contacto">Reservar charla</a></li>
+            <li><a href="/contacto">Escribir un mensaje</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Miguel Delgado Castell. Todos los derechos reservados.</span>
+        <span>Hecho con criterio propio.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conferencias — Miguel Delgado Castell</title>
+  <meta name="description" content="Conferencias y talleres de IA aplicada para empresas, equipos y organizaciones. Charlas que convierten la complejidad en ventaja competitiva." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--gray-mid);
+      margin-top: 3rem;
+    }
+    .format-card {
+      background: var(--white);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .format-card.featured {
+      background: var(--black);
+      color: var(--white);
+    }
+    .format-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .format-card.featured .format-badge {
+      background: var(--white);
+      color: var(--black);
+    }
+    .format-icon {
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--gray-mid);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      transition: border-color var(--transition-fast);
+    }
+    .format-card.featured .format-icon {
+      border-color: rgba(255,255,255,0.2);
+    }
+    .format-card:hover .format-icon {
+      border-color: var(--black);
+    }
+    .format-card.featured:hover .format-icon {
+      border-color: rgba(255,255,255,0.6);
+    }
+    .format-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .format-desc {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .format-card.featured .format-desc {
+      color: rgba(255,255,255,0.65);
+    }
+    .format-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .format-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .format-detail-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--black);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .format-card.featured .format-detail-item::before {
+      background: var(--white);
+    }
+    .format-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--gray-text);
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gray-mid);
+    }
+    .format-card.featured .format-duration {
+      color: rgba(255,255,255,0.5);
+      border-top-color: rgba(255,255,255,0.15);
+    }
+
+    /* TESTIMONIALS extended */
+    .testimonials-full {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--gray-mid);
+      margin-top: 3rem;
+    }
+    .testimonial-full-card {
+      background: var(--white);
+      padding: 3rem;
+    }
+    .tfc-quote {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--gray-dark);
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+    .tfc-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .tfc-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--gray-light);
+      border-radius: 50%;
+    }
+    .tfc-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .tfc-role {
+      font-size: 0.78rem;
+      color: var(--gray-text);
+    }
+    .tfc-rating {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 1rem;
+    }
+    .tfc-star {
+      width: 14px;
+      height: 14px;
+      background: var(--black);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+
+    /* PROCESS STEPS */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 3rem;
+      position: relative;
+    }
+    .process-step {
+      padding: 2.5rem 2rem;
+      position: relative;
+      border-right: 1px solid var(--gray-mid);
+    }
+    .process-step:last-child { border-right: none; }
+    .process-step-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gray-mid);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.04em;
+    }
+    .process-step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .process-step-text {
+      font-size: 0.875rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1024px) {
+      .formats-grid { grid-template-columns: 1fr; }
+      .testimonials-full { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-step:nth-child(2) { border-right: none; }
+      .process-step { border-bottom: 1px solid var(--gray-mid); border-right: none; }
+    }
+
+    @media (max-width: 768px) {
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-transition">
+
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">Miguel Delgado</a>
+    <ul class="nav-links">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/conferencias">Conferencias</a></li>
+      <li><a href="/sobre-mi">Sobre mí</a></li>
+      <li><a href="/contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-label">Conferencias & Talleres</p>
+      <h1 class="page-hero-title">
+        Hablar de IA de otra manera.
+      </h1>
+      <p class="page-hero-text">
+        Mis charlas no son técnicas ni abstractas. Traducen herramientas, tendencias y dilemas éticos en aplicaciones concretas para negocio, educación y creatividad.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORMATOS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label">Formatos</p>
+        <h2 class="section-title">Elige el formato que encaja con tu equipo</h2>
+      </div>
+
+      <div class="formats-grid">
+        <div class="format-card reveal delay-1">
+          <div class="format-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="format-badge">Más popular</span>
+          <h3 class="format-title">Keynote Corporativa</h3>
+          <p class="format-desc">La charla perfecta para abrir o cerrar tu evento empresarial. Energética, práctica y memorable.</p>
+          <ul class="format-details">
+            <li class="format-detail-item">Adaptada a tu sector e industria</li>
+            <li class="format-detail-item">Incluye sesión Q&A interactiva</li>
+            <li class="format-detail-item">Materiales post-evento incluidos</li>
+            <li class="format-detail-item">Online o presencial</li>
+          </ul>
+          <div class="format-duration">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>
+            45–90 minutos
+          </div>
+        </div>
+
+        <div class="format-card featured reveal delay-2">
+          <div class="format-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <span class="format-badge">Recomendado</span>
+          <h3 class="format-title">Taller Intensivo</h3>
+          <p class="format-desc">Aprende haciendo. Medio día o día completo con herramientas reales que tu equipo puede usar desde el lunes.</p>
+          <ul class="format-details">
+            <li class="format-detail-item">Máximo 30 participantes</li>
+            <li class="format-detail-item">Ejercicios prácticos con IA real</li>
+            <li class="format-detail-item">Manual de referencia incluido</li>
+            <li class="format-detail-item">Seguimiento post-taller</li>
+          </ul>
+          <div class="format-duration">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="rgba(255,255,255,0.5)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>
+            4–8 horas
+          </div>
+        </div>
+
+        <div class="format-card reveal delay-3">
+          <div class="format-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="format-title">Consultoría Estratégica</h3>
+          <p class="format-desc">Sesiones privadas para directivos y líderes. Diseña tu hoja de ruta IA con criterio propio.</p>
+          <ul class="format-details">
+            <li class="format-detail-item">Diagnóstico personalizado</li>
+            <li class="format-detail-item">Hoja de ruta accionable</li>
+            <li class="format-detail-item">Recomendaciones de herramientas</li>
+            <li class="format-detail-item">Soporte por email 30 días</li>
+          </ul>
+          <div class="format-duration">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>
+            2–3 horas por sesión
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMAS -->
+  <section class="section topics-section">
+    <div class="section-inner">
+      <div class="reveal" style="max-width:600px;">
+        <p class="section-label">Temas</p>
+        <h2 class="section-title">Conferencias para cada audiencia</h2>
+        <p class="section-subtitle">Todos los temas se adaptan al sector, tamaño y madurez digital de tu organización.</p>
+      </div>
+
+      <div class="topics-grid" style="margin-top:3rem;">
+        <div class="topic-item reveal delay-1">
+          <span class="topic-number">01</span>
+          <div>
+            <div class="topic-title">IA sin humo: lo que tu empresa necesita saber</div>
+            <p class="topic-desc">Panorama real de la IA en 2025. Oportunidades concretas y errores comunes a evitar. Para líderes empresariales y equipos directivos.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-2">
+          <span class="topic-number">02</span>
+          <div>
+            <div class="topic-title">Creatividad aumentada</div>
+            <p class="topic-desc">Cómo creativos, marketers y comunicadores pueden potenciar su trabajo con IA sin perder su voz y su estilo únicos.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-1">
+          <span class="topic-number">03</span>
+          <div>
+            <div class="topic-title">El dilema ético de la IA</div>
+            <p class="topic-desc">Sesgos, privacidad, responsabilidad y toma de decisiones automatizada. Una charla incómoda — y necesaria.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-2">
+          <span class="topic-number">04</span>
+          <div>
+            <div class="topic-title">Liderazgo en la era de la automatización</div>
+            <p class="topic-desc">Habilidades del futuro, gestión de talento y cultura organizacional cuando la IA reemplaza tareas repetitivas.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-1">
+          <span class="topic-number">05</span>
+          <div>
+            <div class="topic-title">Herramientas IA para productividad</div>
+            <p class="topic-desc">Taller práctico 100%: ChatGPT, Claude, Copilot, Midjourney y más. Tu equipo sale con flujos de trabajo nuevos.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-2">
+          <span class="topic-number">06</span>
+          <div>
+            <div class="topic-title">IA en educación</div>
+            <p class="topic-desc">Para docentes, administraciones y padres. Cómo preparar las aulas (y los hogares) para la generación que crecerá con IA.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-1">
+          <span class="topic-number">07</span>
+          <div>
+            <div class="topic-title">IA para PyMEs y startups</div>
+            <p class="topic-desc">Sin grandes presupuestos ni departamentos de datos. Herramientas accesibles que cualquier empresa puede implementar hoy.</p>
+          </div>
+        </div>
+
+        <div class="topic-item reveal delay-2">
+          <span class="topic-number">08</span>
+          <div>
+            <div class="topic-title">El futuro que ya llegó</div>
+            <p class="topic-desc">Charla inspiracional para audiencias jóvenes y festivales. Qué significa crecer en la era de la inteligencia artificial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section" style="background:var(--gray-light);">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+        <p class="section-label" style="justify-content:center;">Cómo funciona</p>
+        <h2 class="section-title">Del primer contacto a la ovación</h2>
+      </div>
+
+      <div class="process-steps">
+        <div class="process-step reveal delay-1">
+          <div class="process-step-num">01</div>
+          <div class="process-step-title">Primer contacto</div>
+          <p class="process-step-text">Cuéntame sobre tu evento, tu audiencia y tus objetivos. Una llamada de 30 min es suficiente.</p>
+        </div>
+        <div class="process-step reveal delay-2">
+          <div class="process-step-num">02</div>
+          <div class="process-step-title">Propuesta personalizada</div>
+          <p class="process-step-text">Te envío una propuesta adaptada a tu sector, cultura y el mensaje que necesitas transmitir.</p>
+        </div>
+        <div class="process-step reveal delay-3">
+          <div class="process-step-num">03</div>
+          <div class="process-step-title">Preparación conjunta</div>
+          <p class="process-step-text">Ajustamos contenido, formato y ejemplos para que la charla sea 100% relevante para tu audiencia.</p>
+        </div>
+        <div class="process-step reveal delay-4">
+          <div class="process-step-num">04</div>
+          <div class="process-step-title">El impacto</div>
+          <p class="process-step-text">Tu equipo sale con claridad, herramientas y la motivación para actuar. No solo inspirados — preparados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="reveal" style="max-width:600px;">
+        <p class="section-label">Testimonios</p>
+        <h2 class="section-title">Lo que dicen quienes me han escuchado</h2>
+      </div>
+
+      <div class="testimonials-full reveal">
+        <div class="testimonial-full-card">
+          <div class="tfc-rating">
+            <div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div>
+          </div>
+          <p class="tfc-quote">"Miguel tiene una capacidad extraordinaria para conectar con audiencias diversas. Salimos de su charla con ideas claras y ganas de implementar. Nada de humo."</p>
+          <div class="tfc-author">
+            <div class="tfc-avatar"></div>
+            <div>
+              <div class="tfc-name">Directora de Innovación</div>
+              <div class="tfc-role">Empresa tecnológica, Madrid</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-full-card">
+          <div class="tfc-rating">
+            <div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div>
+          </div>
+          <p class="tfc-quote">"El taller de herramientas IA fue transformador. En 4 horas cambiamos procesos que llevábamos años haciendo a mano. La claridad y el ritmo de Miguel son únicos."</p>
+          <div class="tfc-author">
+            <div class="tfc-avatar"></div>
+            <div>
+              <div class="tfc-name">CEO</div>
+              <div class="tfc-role">Agencia de marketing, Barcelona</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-full-card">
+          <div class="tfc-rating">
+            <div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div>
+          </div>
+          <p class="tfc-quote">"Invitamos a Miguel a nuestro congreso educativo y fue la sesión mejor valorada del evento. Habla con pasión, con rigor y con respeto por la audiencia. Repetiremos."</p>
+          <div class="tfc-author">
+            <div class="tfc-avatar"></div>
+            <div>
+              <div class="tfc-name">Organizador</div>
+              <div class="tfc-role">Congreso de Educación, Castilla y León</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-full-card">
+          <div class="tfc-rating">
+            <div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div><div class="tfc-star"></div>
+          </div>
+          <p class="tfc-quote">"Lo que más me sorprendió fue su capacidad para explicar la ética de la IA sin ponerse moralizador. Nuestro equipo se fue con preguntas mejores que las que tenían al entrar."</p>
+          <div class="tfc-author">
+            <div class="tfc-avatar"></div>
+            <div>
+              <div class="tfc-name">Directora de RRHH</div>
+              <div class="tfc-role">Multinacional del sector legal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="background:var(--black);color:var(--white);text-align:center;">
+    <div class="section-inner">
+      <div class="reveal" style="max-width:700px;margin:0 auto;">
+        <p class="section-label" style="color:rgba(255,255,255,0.4);justify-content:center;">Reservar</p>
+        <h2 class="section-title" style="color:var(--white);">¿Cuándo es tu próximo evento?</h2>
+        <p style="font-size:1.1rem;color:rgba(255,255,255,0.65);margin-bottom:2.5rem;line-height:1.8;">
+          La agenda se llena con antelación. Si tienes fecha en mente, escríbeme cuanto antes.
+        </p>
+        <a href="/contacto" class="btn btn-white">
+          Solicitar disponibilidad
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Miguel Delgado</div>
+          <p class="footer-brand-text">Divulgador tecnológico y conferenciante especializado en inteligencia artificial aplicada.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="Twitter/X">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Servicios</div>
+          <ul class="footer-links">
+            <li><a href="/conferencias">Conferencias</a></li>
+            <li><a href="/conferencias">Talleres</a></li>
+            <li><a href="/contacto">Consultoría</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Miguel</div>
+          <ul class="footer-links">
+            <li><a href="/sobre-mi">Sobre mí</a></li>
+            <li><a href="/sobre-mi">El libro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="/contacto">Reservar charla</a></li>
+            <li><a href="/contacto">Escribir un mensaje</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Miguel Delgado Castell. Todos los derechos reservados.</span>
+        <span>Hecho con criterio propio.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
